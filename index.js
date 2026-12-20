@@ -9,6 +9,12 @@
  * - Baileys Library by @adiwajshing
  * - Pair Code implementation inspired by TechGod143 & DGXEON
  */
+// Make bundled ffmpeg available to child processes (sticker commands call `ffmpeg`)
+try {
+    const ff = require('ffmpeg-static')
+    if (ff) process.env.PATH = require('path').dirname(ff) + require('path').delimiter + process.env.PATH
+} catch {}
+
 require('./settings')
 const { Boom } = require('@hapi/boom')
 const fs = require('fs')
